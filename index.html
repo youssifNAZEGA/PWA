@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinkMinutes</title>
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <h1>Bienvenu sur CinkMinutes</h1>
+    <div>
+        <button type="button" onclick="enregistrerNom()">Sauvegarder</button>
+        <button type="button" onclick="lireNom()">Lire</button>
+        <button type="button" onclick="supprimerNom()">Supprimer</button>
+    </div>
+    <script>
+        function enregistrerNom() {
+            localStorage.setItem("nom", "Youssif")
+        }
+
+        function lireNom() {
+            alert(localStorage.getItem("nom"))
+            
+        }
+
+        function supprimerNom(){
+            localStorage.removeItem("nom")
+            alert("Vous avez supprimer le nom")
+        }
+    </script>
+    <script>
+        let request = indexedDB.open("MaBase", 1);
+        request.onupgradeneeded =event =>{
+            let db = event.target.result;
+            db.createObjectStore("etudiants", {keyPath: "id"});
+        };
+        request.onsuccess = event =>{
+            let db = event.target.result;
+            let transaction = db.transaction("etudiants", "readwrite");
+            let store = transaction.objectStore("etudiants");
+            store.add({id: 1, nom: "Youssif"})
+            store.get(1).onsuccess = e => {
+                console.log(e.target.result);
+            }
+        }
+        
+    </script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("servicew.js").then(() => console.log("Service woker is working!"))
+        }
+    </script>
+</body>
+</html>
